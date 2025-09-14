@@ -828,8 +828,12 @@ def main():
                     )
                     
                     # Display with enhanced styling and cleaner formatting
+                    # Rename columns for professional appearance
+                    display_data = campaign_data[['platform', 'campaign', 'spend', 'attributed revenue', 'roas', 'Performance', 'Trend']].copy()
+                    display_data.columns = ['Platform', 'Campaign', 'Spend ($)', 'Attributed Revenue ($)', 'ROAS', 'Performance', 'Trend']
+                    
                     st.dataframe(
-                        campaign_data[['platform', 'campaign', 'spend', 'attributed revenue', 'roas', 'Performance', 'Trend']],
+                        display_data,
                         width='stretch',
                         height=400,
                         hide_index=True  # This ensures no index column is shown
@@ -927,8 +931,12 @@ def main():
                     axis=1
                 )
                 
+                # Rename columns for professional appearance
+                display_tactic_data = tactic_data[['tactic', 'spend', 'attributed revenue', 'roas', 'Performance', 'Efficiency']].copy()
+                display_tactic_data.columns = ['Tactic', 'Spend ($)', 'Attributed Revenue ($)', 'ROAS', 'Performance', 'Efficiency']
+                
                 st.dataframe(
-                    tactic_data[['tactic', 'spend', 'attributed revenue', 'roas', 'Performance', 'Efficiency']],
+                    display_tactic_data,
                     width='stretch'
                 )
             else:
@@ -988,8 +996,12 @@ def main():
                     lambda x: '💰 High' if x > state_data['spend'].mean() else '💵 Low'
                 )
                 
+                # Rename columns for professional appearance
+                display_state_data = state_data[['state', 'state_full', 'spend', 'attributed revenue', 'roas', 'Performance', 'Spend Level']].copy()
+                display_state_data.columns = ['State', 'Full State Name', 'Spend ($)', 'Attributed Revenue ($)', 'ROAS', 'Performance', 'Spend Level']
+                
                 st.dataframe(
-                    state_data[['state', 'state_full', 'spend', 'attributed revenue', 'roas', 'Performance', 'Spend Level']],
+                    display_state_data,
                     width='stretch'
                 )
             else:
